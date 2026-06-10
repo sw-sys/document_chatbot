@@ -2,10 +2,7 @@ import streamlit as st
 import os
 from vector_db import load_vector_db
 from chatbot import create_chatbot
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv()
+import requests
 
 # Set page configuration
 st.set_page_config(
@@ -50,21 +47,24 @@ st.markdown("""
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Check if Claude API key is available
-if not os.getenv("ANTHROPIC_API_KEY"):
-    st.error("ANTHROPIC_API_KEY not found in environment variables.")
-    st.info("Please add your Claude API key to the .env file.")
+# Check Ollama
+try:
+    r = requests.get("http://localhost:11434/api/tags", timeout=3)
+    r.raise_for_status()
+except Exception:
+    st.error("Ollama is not running or reachable at http://localhost:11434.")
+    st.info("Start ollama, then run a model such as: 'ollama run phi3:mini'")
     st.stop()
 
 # Title and description
 st.title("📚 Document Chatbot")
-st.markdown("Ask questions about your documents using Claude AI")
+st.markdown("Ask questions about your documents using local AI model via")
 
 # Sidebar for information and document stats
 with st.sidebar:
     st.header("About")
     st.info(
-        "This app uses Claude AI to answer questions about your documents. "
+        "This app uses Ollama to answer questions about your documents locally. "
         "It supports PDFs, Word documents, text files, and images with text."
     )
 
