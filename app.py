@@ -58,7 +58,7 @@ except Exception:
 
 # Title and description
 st.title("📚 Document Chatbot")
-st.markdown("Ask questions about your documents using local AI model via")
+st.markdown("Ask questions about your documents using local AI model via Ollama")
 
 # Sidebar for information and document stats
 with st.sidebar:
@@ -145,4 +145,4 @@ if st.button("Send"):
 
         # Clear input
         prompt = ""
-        st.experimental_rerun()
+        st.rerun()
